@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>KING | Restaurant Reservation Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-bright": "#393939",
+            "on-error": "#690005",
+            "on-error-container": "#ffdad6",
+            "surface-container-highest": "#353534",
+            "on-primary-container": "#554300",
+            "secondary-fixed": "#e4e2e1",
+            "on-secondary": "#303030",
+            "on-primary-fixed-variant": "#574500",
+            "surface-variant": "#353534",
+            "on-tertiary-container": "#254188",
+            "secondary-fixed-dim": "#c8c6c5",
+            "on-secondary-fixed-variant": "#474747",
+            "on-background": "#e5e2e1",
+            "background": "#131313",
+            "on-primary-fixed": "#241a00",
+            "surface": "#131313",
+            "surface-tint": "#e9c349",
+            "outline-variant": "#4d4635",
+            "on-primary": "#3c2f00",
+            "tertiary": "#bfcdff",
+            "surface-container": "#201f1f",
+            "surface-dim": "#131313",
+            "on-tertiary": "#082b72",
+            "secondary-container": "#474747",
+            "error": "#ffb4ab",
+            "on-surface": "#e5e2e1",
+            "inverse-on-surface": "#313030",
+            "tertiary-container": "#97b0ff",
+            "error-container": "#93000a",
+            "surface-container-low": "#1c1b1b",
+            "surface-container-high": "#2a2a2a",
+            "inverse-primary": "#735c00",
+            "on-secondary-container": "#b6b5b4",
+            "primary-container": "#d4af37",
+            "on-secondary-fixed": "#1b1c1c",
+            "tertiary-fixed": "#dbe1ff",
+            "surface-container-lowest": "#0e0e0e",
+            "secondary": "#c8c6c5",
+            "on-surface-variant": "#d0c5af",
+            "primary-fixed-dim": "#e9c349",
+            "outline": "#99907c",
+            "tertiary-fixed-dim": "#b4c5ff",
+            "primary-fixed": "#ffe088",
+            "primary": "#f2ca50",
+            "inverse-surface": "#e5e2e1",
+            "on-tertiary-fixed": "#00174b",
+            "on-tertiary-fixed-variant": "#27438a"
+          },
+          fontFamily: {
+            "headline": ["Noto Serif"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"}
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      background-color: #131313;
+      color: #e5e2e1;
+    }
+  </style>
+</head>
+<body class="font-body selection:bg-primary-container selection:text-on-primary-container">
+<header class="bg-[#131313] font-serif tracking-[-0.02em] uppercase text-[#e5e2e1] docked full-width top-0 z-50 border-b border-[#353534]/30 shadow-[0_4px_20px_rgba(212,175,55,0.05)] sticky top-0">
+  <div class="flex justify-between items-center w-full px-8 py-6 max-w-none">
+    <div class="text-2xl font-serif tracking-[0.15em] text-[#d4af37]">KING</div>
+    <nav class="hidden md:flex space-x-12 items-center">
+      <a class="text-[#e5e2e1]/70 hover:text-[#d4af37] transition-colors text-xs tracking-[0.15em]" href="login.html">LOG IN</a>
+      <a class="text-[#e5e2e1]/70 hover:text-[#d4af37] transition-colors text-xs tracking-[0.15em]" href="register.html">REGISTER</a>
+      <a class="text-[#e5e2e1]/70 hover:text-[#d4af37] transition-colors text-xs tracking-[0.15em]" href="user/book.html">BOOK</a>
+      <a class="text-[#e5e2e1]/70 hover:text-[#d4af37] transition-colors text-xs tracking-[0.15em]" href="admin/dashboard.html">ADMIN</a>
+    </nav>
+    <a class="bg-primary-container text-on-primary-container px-6 py-3 text-xs tracking-[0.15em] font-bold hover:bg-primary transition-all active:opacity-80 active:scale-[0.99]" href="login.html">
+      BOOK A TABLE
+    </a>
+  </div>
+</header>
+<main>
+  <section class="min-h-screen flex flex-col justify-center px-8 md:px-24 py-24 relative overflow-hidden">
+    <div class="absolute top-1/4 right-10 w-px h-64 bg-primary-container/20 hidden lg:block"></div>
+    <div class="max-w-4xl space-y-12">
+      <div class="space-y-4">
+        <span class="text-primary tracking-[0.2em] text-xs font-bold uppercase block">PRIVATE &amp; EXCLUSIVE</span>
+        <h1 class="font-headline text-5xl md:text-8xl leading-tight tracking-tight">
+          Welcome to a world of <br/>
+          <span class="italic text-primary">refined elegance</span>
+        </h1>
+      </div>
+      <div class="flex flex-col md:flex-row md:items-start gap-12 pt-12">
+        <div class="w-12 h-px bg-primary-container mt-4"></div>
+        <div class="md:w-2/3 space-y-8">
+          <p class="text-on-surface-variant text-xl md:text-2xl font-light leading-relaxed">
+            Discover curated dining rooms across multiple restaurants, and reserve the perfect table in one seamless booking experience.
+          </p>
+          <div class="pt-8 flex gap-8">
+            <a class="border border-primary text-primary px-10 py-4 tracking-[0.2em] text-xs font-bold hover:shadow-[0_0_15px_rgba(242,202,80,0.3)] transition-all" href="login.html">
+              DISCOVER RESTAURANTS
+            </a>
+            <a class="border border-outline-variant/50 text-on-surface/80 px-10 py-4 tracking-[0.2em] text-xs font-bold hover:border-primary hover:text-primary transition-all" href="register.html">
+              JOIN THE VAULT
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="bg-surface-container-low py-32 px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16">
+      <div class="lg:col-span-4 border-l border-primary-container/30 pl-8 space-y-6">
+        <h2 class="font-headline text-3xl italic">The Philosophy</h2>
+        <p class="text-on-surface-variant font-body leading-loose tracking-wide opacity-80">
+          In the absence of clutter, there is clarity. Our reservation system is designed with the same precision as our cuisine—seamless, quiet, and absolutely intentional.
+        </p>
+      </div>
+      <div class="lg:col-span-8 flex flex-col justify-center">
+        <div class="relative py-24 border-t border-b border-primary-container/10 flex flex-col items-center text-center">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-surface-container-low px-4">
+            <span class="material-symbols-outlined text-primary text-sm">flare</span>
+          </div>
+          <h3 class="font-headline text-4xl md:text-6xl tracking-tight mb-8">Your table awaits</h3>
+          <p class="font-label tracking-[0.3em] text-[10px] text-primary uppercase">Experience the golden standard</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="py-32 px-8 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-1">
+      <div class="bg-surface-container-high p-12 flex flex-col justify-between min-h-[350px]">
+        <span class="font-label tracking-[0.2em] text-xs text-primary">01. Curation</span>
+        <h4 class="font-headline text-2xl">Bespoke Guest<br/>Recognition</h4>
+        <p class="text-on-surface-variant text-sm leading-relaxed opacity-60">Every detail of your visit is documented to ensure your return is seamless.</p>
+      </div>
+      <div class="bg-primary-container p-12 flex flex-col justify-between min-h-[350px] text-on-primary-container">
+        <span class="font-label tracking-[0.2em] text-xs opacity-60">02. Timing</span>
+        <h4 class="font-headline text-2xl italic">Temporal<br/>Perfection</h4>
+        <p class="text-sm leading-relaxed font-bold">Reservations are managed with algorithmic precision to guarantee absolute privacy.</p>
+      </div>
+      <div class="bg-surface-container-high p-12 flex flex-col justify-between min-h-[350px]">
+        <span class="font-label tracking-[0.2em] text-xs text-primary">03. Access</span>
+        <h4 class="font-headline text-2xl">Member<br/>Concierge</h4>
+        <p class="text-on-surface-variant text-sm leading-relaxed opacity-60">A 24/7 dedicated line for priority table acquisition and special requests.</p>
+      </div>
+    </div>
+  </section>
+  <section class="py-48 text-center bg-surface relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary-container/5 to-transparent"></div>
+    <div class="relative z-10 max-w-2xl mx-auto px-8 space-y-12">
+      <h2 class="font-headline text-5xl md:text-7xl">Secure your evening.</h2>
+      <div class="flex justify-center">
+        <div class="w-px h-24 bg-primary-container/40"></div>
+      </div>
+      <a class="bg-primary-container text-on-primary-container px-16 py-6 text-sm tracking-[0.25em] font-bold hover:scale-105 transition-transform duration-500 shadow-xl shadow-primary-container/10" href="login.html">
+        REQUEST RESERVATION
+      </a>
+    </div>
+  </section>
+</main>
+<footer class="bg-[#131313] py-12 border-t border-[#353534]/20 flex flex-col items-center justify-center space-y-4 w-full">
+  <div class="flex space-x-8">
+    <a class="font-sans text-[10px] tracking-[0.2em] uppercase text-[#e5e2e1]/40 hover:text-[#d4af37] transition-colors" href="#">PRIVACY</a>
+    <a class="font-sans text-[10px] tracking-[0.2em] uppercase text-[#e5e2e1]/40 hover:text-[#d4af37] transition-colors" href="#">TERMS</a>
+    <a class="font-sans text-[10px] tracking-[0.2em] uppercase text-[#e5e2e1]/40 hover:text-[#d4af37] transition-colors" href="#">ACCESSIBILITY</a>
+  </div>
+  <p class="font-sans text-[10px] tracking-[0.2em] uppercase text-[#e5e2e1]/40">© MMXXIV KING LUXURY EDITORIAL. ALL RIGHTS RESERVED.</p>
+  <div class="mt-8">
+    <div class="w-48 h-[0.5px] bg-[#d4af37]/30"></div>
+  </div>
+</footer>
+</body>
+</html>

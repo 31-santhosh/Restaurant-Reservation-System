@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>KING | Admin Users</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@300;400;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-bright": "#393939",
+            "on-error": "#690005",
+            "on-error-container": "#ffdad6",
+            "surface-container-highest": "#353534",
+            "on-primary-container": "#554300",
+            "secondary-fixed": "#e4e2e1",
+            "on-secondary": "#303030",
+            "on-primary-fixed-variant": "#574500",
+            "surface-variant": "#353534",
+            "on-tertiary-container": "#254188",
+            "secondary-fixed-dim": "#c8c6c5",
+            "on-secondary-fixed-variant": "#474747",
+            "on-background": "#e5e2e1",
+            "background": "#131313",
+            "on-primary-fixed": "#241a00",
+            "surface": "#131313",
+            "surface-tint": "#e9c349",
+            "outline-variant": "#4d4635",
+            "on-primary": "#3c2f00",
+            "tertiary": "#bfcdff",
+            "surface-container": "#201f1f",
+            "surface-dim": "#131313",
+            "on-tertiary": "#082b72",
+            "secondary-container": "#474747",
+            "error": "#ffb4ab",
+            "on-surface": "#e5e2e1",
+            "inverse-on-surface": "#313030",
+            "tertiary-container": "#97b0ff",
+            "error-container": "#93000a",
+            "surface-container-low": "#1c1b1b",
+            "surface-container-high": "#2a2a2a",
+            "inverse-primary": "#735c00",
+            "on-secondary-container": "#b6b5b4",
+            "primary-container": "#d4af37",
+            "on-secondary-fixed": "#1b1c1c",
+            "tertiary-fixed": "#dbe1ff",
+            "surface-container-lowest": "#0e0e0e",
+            "secondary": "#c8c6c5",
+            "on-surface-variant": "#d0c5af",
+            "primary-fixed-dim": "#e9c349",
+            "outline": "#99907c",
+            "tertiary-fixed-dim": "#b4c5ff",
+            "primary-fixed": "#ffe088",
+            "primary": "#f2ca50",
+            "inverse-surface": "#e5e2e1",
+            "on-tertiary-fixed": "#00174b",
+            "on-tertiary-fixed-variant": "#27438a"
+          },
+          fontFamily: {
+            "headline": ["Noto Serif"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"}
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #131313;
+      color: #e5e2e1;
+    }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .card-outline { border: 1px solid rgba(255, 202, 80, 0.18); }
+  </style>
+</head>
+<body>
+<div class="flex min-h-screen bg-[#131313]">
+  <aside class="bg-[#1c1b1b] text-[#d4af37] font-serif tracking-[0.15em] uppercase text-xs left-0 h-full w-64 border-r border-[#353534] flex flex-col h-screen py-8 space-y-8 sticky top-0">
+    <div class="px-8">
+      <div class="text-lg font-serif text-[#d4af37] border-b border-[#d4af37]/20 pb-4 flex flex-col">
+        <span>ADMIN</span>
+        <span class="text-[10px] tracking-[0.3em] opacity-60">MANAGEMENT</span>
+      </div>
+    </div>
+    <nav class="flex-grow flex flex-col space-y-2 px-6">
+      <a class="flex items-center space-x-4 py-3 text-[#e5e2e1]/50 pl-4 hover:text-[#e5e2e1] hover:bg-[#353534]/10 transition-all" href="dashboard.html">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span>DASHBOARD</span>
+      </a>
+      <a class="flex items-center space-x-4 py-3 text-[#d4af37] border-l-2 border-[#d4af37] pl-4 bg-[#353534]/20 transition-all" href="users.html">
+        <span class="material-symbols-outlined">group</span>
+        <span>USERS</span>
+      </a>
+      <a class="flex items-center space-x-4 py-3 text-[#e5e2e1]/50 pl-4 hover:text-[#e5e2e1] hover:bg-[#353534]/10 transition-all" href="reservations.html">
+        <span class="material-symbols-outlined">book_online</span>
+        <span>RESERVATIONS</span>
+      </a>
+    </nav>
+    <div class="px-6">
+      <button id="logout-button" class="w-full bg-primary-container text-on-primary-container py-4 text-[10px] font-bold tracking-[0.2em] transition-all hover:opacity-90 active:scale-[0.99]">LOGOUT</button>
+    </div>
+  </aside>
+  <main class="flex-grow bg-surface p-12 overflow-y-auto">
+    <header class="mb-10 flex items-end justify-between border-b border-outline-variant/20 pb-8">
+      <div>
+        <span class="text-primary font-label text-[10px] tracking-[0.3em] uppercase block mb-2">Active Administrators</span>
+        <h1 class="text-4xl font-headline tracking-tighter italic">User Directory</h1>
+      </div>
+    </header>
+    <section class="grid gap-6" id="users-list"></section>
+  </main>
+</div>
+<footer class="bg-[#131313] text-[#d4af37] font-sans text-[10px] tracking-[0.2em] uppercase text-[#e5e2e1]/40 full-width py-12 border-t border-[#353534]/20 flex flex-col items-center justify-center space-y-4 w-full">
+  <p>© MMXXIV KING LUXURY EDITORIAL. ALL RIGHTS RESERVED.</p>
+  <div class="flex space-x-8">
+    <a class="hover:text-[#d4af37] transition-colors" href="#">PRIVACY</a>
+    <a class="hover:text-[#d4af37] transition-colors" href="#">TERMS</a>
+    <a class="hover:text-[#d4af37] transition-colors" href="#">ACCESSIBILITY</a>
+  </div>
+</footer>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../components/userCard.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>
